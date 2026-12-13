@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#152426">
+  <title>王君博 3D 作品集</title>
+  <meta name="description" content="走进王君博的 3D 作品集，浏览六座展馆里的 24 件作品，涵盖技术写作、交互设计、AIGC 工具、产品视频、文学与内容运营。">
+  <meta name="author" content="王君博">
+  <meta property="og:title" content="王君博 3D 作品集">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:description" content="六座展馆，24 件作品。可自由漫游，也可直接按类别查看原作。">
+  <link rel="icon" href="seal.svg">
+  <link rel="preload" as="image" href="assets/street-view.webp">
+  <link rel="stylesheet" href="lanes.css">
+  <link rel="stylesheet" href="quay.css">
+</head>
+<body class="loading-3d">
+  <a class="skip" href="#directory-button">跳到全部作品</a>
+  <header class="mast">
+    <div class="identity"><span class="seal"><svg viewBox="0 0 54 49" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M2 43V25C2 13 9 6 20 6h4v31c-9-6-16-5-22-3m5-2v-6C7 16 12 11 19 11v19c-3-1-7-1-12 0m5-2v-3q0-7 4-9"/><path d="M52 43V13C41 10 33 15 29 22v15q8-13 18-10V16Q35 17 29 30M34 32q10-3 18 2M2 38q15-3 25 6q9-9 25-6M29 17Q37 6 47 8"/></svg></span><div><h1>王君博<span>3D 作品集</span></h1><small>JUNBO WANG &nbsp; / &nbsp; 3D PORTFOLIO</small></div></div>
+    <nav aria-label="观看方式">
+      <button id="sound" type="button" aria-pressed="false" aria-label="开启环境音" title="开启环境音">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10l5 5m-5 0 5-5"/><path class="on" d="M15 9Q18 12 15 15M18 6Q24 12 18 18"/>
+        </svg>
+      </button>
+      <a id="classic" href="classic/index.html">图文版</a>
+      <button id="directory-button" type="button" aria-haspopup="dialog"><svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1h6v6H1zM11 1h6v6h-6zM1 11h6v6H1zM11 11h6v6h-6z"/></svg>全部作品 <span id="total"></span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="stage" aria-label="可步行进入的三维作品街区">
+      <div id="world"></div>
+      <div id="cadence" hidden aria-hidden="true" title="最近一秒的渲染帧率、平均帧间隔和三维分辨率"></div>
+      <button type="button" id="tools-open" aria-label="漫游设置" title="漫游设置" aria-expanded="false" aria-controls="view-tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg></button>
+      <div id="view-tools">
+        <select id="quality" aria-label="画面质量" title="画面质量">
+          <option value="auto">自动画质</option>
+          <option value="fast">流畅优先</option>
+          <option value="high">高刷优先</option>
+          <option value="fine">细节优先</option>
+        </select>
+        <button type="button" id="motion" aria-pressed="true">暂停动态</button>
+        <button type="button" id="daylight" aria-label="切换到白天">白天</button>
+        <button type="button" id="freelook">自由视角</button>
+        <button type="button" id="hide-ui" title="隐藏导览界面 (H)">隐藏界面</button>
+        <button type="button" id="fullscreen">全屏</button>
+      </div>
+      <button id="show-ui" type="button" hidden title="显示导览界面 (H)" aria-label="显示导览界面"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1H6M14 1h5v5M1 14v5h5M14 19h5v-5M6 10h8m-4-4v8"/></svg></button>
+      <div class="place"><svg width="15" height="17" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M15.7 7.7C15.7 12 9 18.5 9 18.5S2.3 12 2.3 7.7a6.7 6.7 0 0 1 13.4 0Z"/><circle cx="9" cy="7.7" r="2.2"/></svg><h2 id="place-title">街区入口</h2><span class="place-caption" id="mode-label">第一人称</span></div>
+      <div class="map-set"><button id="plan-button" type="button" aria-label="切换街区鸟瞰和步行视角"><canvas id="minimap" width="236" height="168" aria-hidden="true"></canvas><span id="map-text">鸟瞰街区 <b>↗</b></span></button></div>
+      <div id="load" role="status"><span class="arrival-name">王君博 3D 作品集</span><small>JUNBO WANG &ensp; / &ensp; 3D PORTFOLIO</small><i></i><span class="preparing">正在加载三维场景</span><button type="button" id="quick-start" aria-haspopup="dialog">直接浏览 24 件作品</button></div>
+      <div class="sight" aria-hidden="true"></div>
+      <button type="button" id="route" hidden></button>
+      <div id="map-labels"></div>
+      <button id="interact" type="button" hidden><kbd>E</kbd><span id="target-name"></span><b>打开 ↗</b></button>
+      <div class="hud-left"><button type="button" id="help-open" aria-label="查看漫游操作" title="漫游指南">?</button><span id="controls-hint">WASD 行走　·　拖动环视　·　E 看作品</span></div>
+      <div class="return-actions"><button type="button" id="exit-room" hidden>走出展馆</button><button class="street-home" id="home" type="button">回街口 ↩</button></div>
+      <div id="joystick" role="group" aria-label="触屏移动摇杆"><div id="knob"></div></div>
+    </section>
+    <section class="places" aria-label="快速抵达六个展馆"><div id="stops"></div></section>
+  </main>
+  <dialog id="directory" aria-labelledby="directory-title">
+    <header class="directory-index">
+      <div><small>王君博 3D 作品集</small><h2 id="directory-title">全部作品</h2></div>
+      <nav id="room-filters" aria-label="按展馆筛选"></nav>
+      <select id="room-select" aria-label="按展馆筛选"></select>
+    </header>
+    <button type="button" class="close" aria-label="关闭作品目录">×</button>
+    <div class="directory-bar">
+      <label for="search">查找作品</label>
+      <input id="search" type="search" placeholder="作品名、展馆或关键词" aria-controls="directory-list">
+      <span id="match-count" role="status"></span>
+    </div>
+    <div id="directory-list" class="scroll" role="region" aria-label="作品列表"></div>
+  </dialog>
+  <dialog id="reader" aria-labelledby="work-title">
+    <header class="modal-head reader-head">
+      <div class="reader-heading"><small id="work-location"></small><h2 id="work-title" aria-live="polite"></h2></div>
+      <button type="button" id="expand-work" aria-expanded="false" aria-controls="work-content">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/><path d="M8 3V8H3 M17 8H12V3 M12 17V12H17 M3 12H8V17"/></svg>
+        <span>展开</span>
+      </button>
+      <button type="button" class="close" aria-label="关闭作品并继续参观">×</button>
+    </header>
+    <div class="reader-nav"><button type="button" id="work-tab" aria-pressed="true">看原作</button><button type="button" id="info-tab" aria-pressed="false">作品资料</button><a id="classic-work" href="classic/index.html">图文版</a><a id="source-link" target="_blank" rel="noopener">原址</a></div>
+    <div id="work-content" class="scroll" role="region" aria-labelledby="work-title" tabindex="0"></div>
+    <footer class="reader-foot"><button type="button" id="previous">← 上一件</button><span id="ordinal"></span><button type="button" id="next">下一件 →</button></footer>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <header class="modal-head"><div><small>王君博 3D 作品集</small><h2 id="help-title">漫游指南</h2></div><button type="button" class="close" aria-label="关闭操作说明">×</button></header>
+    <div class="help-text"><p><b>沿街走走</b>点击建筑自动走进展馆，点路面前进。跨岸时会自动走桥。按 WASD 或方向键接管行走，拖动画面转头。手机用左下摇杆移动，另一只手滑动环视。</p><p><b>看原作</b>点击书本、银幕或展台，远处的作品会在走近后打开。也可以对准展品按 E。关掉阅读窗后会留在原地。</p><p><b>切换视角</b>手机点右下角设置可以切换昼夜和画质。「暂停动态」可以停住水波和落叶。按 H 隐藏或恢复界面。「自由视角」让鼠标直接控制转头，按 Esc 释放。鸟瞰图可以点选屋顶。点下方馆名可立即进馆，「全部作品」可以搜索并定位到具体作品。</p>
+      <p><b>画面流畅度</b>掉帧时可选「高刷优先」。按 F 显示或隐藏实测渲染帧率，屏幕能显示的帧数取决于刷新率。</p>
+      <label class="meter-toggle"><input type="checkbox" id="meter-toggle"> 显示帧率与分辨率</label></div>
+  </dialog>
+  <div id="announce" aria-live="polite" class="sr"></div>
+  <noscript><p>三维街区需要 JavaScript。<a href="https://junbowang-hub.github.io/junbo-portfolio/tutorial/">打开原版作品集</a></p></noscript>
+  <script src="catalog.js"></script>
+  <script src="originals.js"></script>
+  <script>
+  // The text catalogue is interactive before downloading WebGL resources.
+  window.loadExhibition=async function(){
+    if(!window.WebGLRenderingContext)throw Error('WebGL unavailable');
+    const load=file=>new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.async=false;
+      script.src=file;
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error('Unable to load '+file));
+      document.head.appendChild(script);
+    });
+    await Promise.all(['vendor/three.min.js','scene.js'].map(load));
+    // Let the cover paint while maps decode. Bound the wait on slow networks.
+    const maps=Object.values(window.quayCache||{});
+    await Promise.race([Promise.allSettled(maps.map(i=>i.decode?.())),new Promise(r=>setTimeout(r,4500))]);
+  };
+  </script>
+  <script src="lanes.js"></script>
+</body>
+</html>

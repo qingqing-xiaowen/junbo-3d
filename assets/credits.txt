@@ -1,0 +1,35 @@
+王君博作品集 · 图片与原件来源
+
+24 张作品封面来自王君博现有作品集的项目目录。各展项的署名、公开原件地址、原始项目记录和附属资源均保存在 catalog.js。同一展品可以包含多位作者的不同贡献。
+王君博现有作品集  https://junbowang-hub.github.io/junbo-portfolio/tutorial/
+原版首页  https://junbowang-hub.github.io/junbo-portfolio/
+
+校园文学三篇以原站的 JPG 发布页原件呈现，保留原尺寸及分工署名。
+产品数据页和开发者案例的配图来自原站同一案例。Web Fetch 中文版的图表按原页排版截取、转为 WebP。测试结果与产品文章的原署名、个人负责工作见各作品详情。
+
+《归途 · 旅行照片墙》封面使用六张 Wikimedia Commons 照片。原项目缩小照片、按相框取景，并裁切、压缩封面。展厅沿用该公开封面；各照片沿用原许可证。
+本页列有全部作者、原图及许可链接  https://junbowang-hub.github.io/junbo-portfolio/tutorial/travel-photo-wall/photo-credits.html
+洱海泛舟 · Ma Martin · CC BY-SA 3.0
+大理花田 · Yangpeifu · CC0
+树影里的三塔 · Jason Zhang · CC BY-SA 3.0
+古城夜色 · chensiyuan · CC BY-SA 4.0
+苍山云谷 · Martin Moscosa · CC BY 2.0
+喜洲扎染 · Kcx36 · CC BY-SA 4.0
+
+《灶边 · 个人厨房工作台》封面中的地三鲜为 Edsel Little 摄影，CC BY-SA 2.0。锅包肉为 CNHowey 摄影，CC BY-SA 4.0，原项目裁成 4∶3。猪肉炖粉条为 AI 示意图。展厅沿用原项目封面；两张实拍照片沿用原许可证。
+原图和许可  https://junbowang-hub.github.io/junbo-portfolio/tutorial/zaobian/03-kitchen/food-sources.html
+
+《揽岳 AI 开发者挑战赛》的获奖展由王君博负责赛事运营与获奖页设计，各参赛作品的作者列在公开获奖名录。
+https://junbowang-hub.github.io/junbo-portfolio/tutorial/developer-challenge/
+
+王君博 3D 作品集 · 三维环境
+
+建筑、展陈、景观、交通工具、雕塑和地形按本作品集的展品重新设计。材质以 Poly Haven 公开的 CC0 资源为基础，另行调色、编码并生成反射和照明贴图。
+Red Brick    https://polyhaven.com/a/red_brick
+Concrete Wall 009    https://polyhaven.com/a/concrete_wall_009
+Walnut Veneer 02    https://polyhaven.com/a/walnut_veneer_02
+Granite Tile 03    https://polyhaven.com/a/granite_tile_03
+Glasshouse Sunset    https://polyhaven.com/a/glasshouse_sunset
+Poly Haven 授权范围    https://polyhaven.com/license
+
+以上 CC0 说明仅适用于注明的环境资源。作品、署名、图片和外部链接各自遵循原始来源的授权。本项目使用 Three.js，许可随 vendor 目录提供。

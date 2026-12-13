@@ -1,0 +1,39 @@
+/* The spatial switch shares the original portfolio's type, ink and focus style. */
+.mast .street-link, .wl-detail .street-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 7px 14px;
+  border-radius: 5px;
+  background: var(--blue-deep, #142ea4);
+  color: white;
+  font: 630 13px/1.45 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  white-space: nowrap;
+}
+.mast .street-link:hover, .wl-detail .street-link:hover {
+  background: #2447e0;
+  text-decoration: none;
+}
+.wl-detail .street-link { margin-left: auto }
+@media (max-width: 750px) {
+  .mast .street-link, .wl-detail .street-link {
+    min-height: 34px;
+    padding: 6px 9px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .wl-detail .wl-modal__head { gap: 8px }
+  .wl-detail .wl-close { white-space: nowrap; gap: 5px; padding: 0 2px; font-size: 12px }
+  .wl-detail .wl-detail__category { font-size: 11px; min-width: 0 }
+}
+@media (max-width: 415px) {
+  .mast nav a[href="#contact"] { display: none }
+  .mast .mast-in, .mast nav { gap: 9px }
+  .mast .street-link { padding-inline: 8px }
+}
+@media (max-width: 355px) {
+  .mast .brand .jw { display: none }
+  .mast .street-link { font-size: 11px }
+}
